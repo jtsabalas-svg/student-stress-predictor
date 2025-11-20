@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Stress Level Estimator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Student Stress Level Estimator</h1>
+        <p>Rate each factor from 1 (low) to 5 (high).</p>
+
+        <form method="POST">
+            <label>Sleep Quality 😴 (1 = very bad, 5 = excellent)</label>
+            <input type="number" name="sleep_quality" min="1" max="5" required>
+
+            <label>Headache Frequency 🤕 (times per week, 1–5)</label>
+            <input type="number" name="headache_frequency" min="1" max="5" required>
+
+            <label>Academic Performance 👩‍🎓 (1 = very poor, 5 = excellent)</label>
+            <input type="number" name="academic_performance" min="1" max="5" required>
+
+            <label>Study Load (1 = very light, 5 = very heavy)</label>
+            <input type="number" name="study_load" min="1" max="5" required>
+
+            <label>Extracurricular Activities 🎾 (times per week, 1–5)</label>
+            <input type="number" name="extracurricular_frequency" min="1" max="5" required>
+
+            <button type="submit">Estimate Stress Level</button>
+        </form>
+
+        {% if prediction is not none %}
+            <div class="result">
+                <h2>Predicted Stress Level: {{ prediction }}</h2>
+                <p>(1 = very low stress, 5 = very high)</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
